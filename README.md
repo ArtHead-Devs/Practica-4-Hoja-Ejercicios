@@ -179,7 +179,8 @@ Si se cambia el `.env` con el cuaderno abierto, hay que reiniciar el kernel (*Re
 - **Cadena.** En el enunciado la secuencia empieza con un espacio; se quita con `.strip()` (56 pb).
 - **Programa.** `blastn`, porque la query y la base de datos son ADN. El `blastn` local usa megablast por defecto, así que online se pasa `megablast="on"` para que las dos búsquedas sean iguales.
 - **Base de datos.** Online se llama `rRNA_typestrains/16S_ribosomal_RNA`; en local es la misma base descargada del FTP del NCBI. Parámetros por defecto salvo `-outfmt 5`.
-- **Cola del NCBI.** Al hacer la práctica, el NCBI estimaba unas 5 horas de espera (`RTOE`) para cualquier búsqueda online.
+- **Resultado.** *Neisseria meningitidis* (56/56 bases idénticas, e-value 4.7e-23). Online y local dan los mismos hits.
+- **Cola del NCBI.** Al hacer la práctica, el NCBI estimaba unas 5 horas de espera (`RTOE`) para cualquier búsqueda online; el local tardó 0.5 s.
 
 ### Ejercicio 2
 
@@ -189,12 +190,13 @@ Si se cambia el `.env` con el cuaderno abierto, hay que reiniciar el kernel (*Re
 ### Ejercicio 3
 
 - **Proteínas.** Hemoglobina alfa (P69905), mioglobina (P02144) y albúmina (P02768), descargadas de UniProt.
-- **Una sola ejecución.** Las tres van en un multi-FASTA y se lanza `tblastn` una vez contra el genoma GRCh38.p14 (`-evalue 1e-5`, `-max_target_seqs 5`). Tarda unos segundos.
+- **Una sola ejecución.** Las tres van en un multi-FASTA y se lanza `tblastn` una vez contra el genoma GRCh38.p14 (`-evalue 1e-5`, `-max_target_seqs 5`). Tarda unos 30 segundos.
 - **Varios HSP por hit.** El genoma tiene intrones, así que cada exón sale como un HSP. La cobertura total se calcula con la unión de las posiciones de la proteína cubiertas por algún HSP.
 
 ### Ejercicio 4
 
 - **Online.** `nr` ocupa cientos de GB, así que no se descarga. Se usa `hitlist_size=10` para obtener los 10 mejores hits.
+- **Resultado.** Los 10 hits son hemoglobina alfa humana (o sintética) salvo uno de gorila, todos con 99-100 % de identidad. `nr` es redundante y las entradas humanas ocupan el top 10, así que no salen otros vertebrados.
 
 ## Licencia
 
